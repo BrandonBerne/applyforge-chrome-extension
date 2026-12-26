@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="af-bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="af-em" x1="24" y1="24" x2="104" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#af-bg)"/>
+  <rect x="4" y="4" width="120" height="120" rx="24" stroke="#334155" stroke-width="2"/>
+  <!-- Stylized geometric A + forge anvil notch -->
+  <path d="M64 24L28 100H46L54 81H74L82 100H100L64 24ZM59 67L64 53L69 67H59Z" fill="url(#af-em)"/>
+  <!-- Crisp emerald spark bar -->
+  <rect x="42" y="96" width="44" height="6" rx="3" fill="#6ee7b7" opacity="0.9"/>
+</svg>

@@ -1,0 +1,126 @@
+﻿{
+  "schemaVersion": "1.0.0",
+  "meta": {
+    "profileName": "Sample Template (Replace with your verified MASTER_RESUME.md facts)",
+    "updatedAt": "2026-12-24T00:00:00Z",
+    "companionApp": "applyforge-android-compatible"
+  },
+  "personalInfo": {
+    "firstName": "",
+    "lastName": "",
+    "preferredName": "",
+    "email": "",
+    "phone": "",
+    "addressLine1": "",
+    "city": "",
+    "state": "",
+    "postalCode": "",
+    "country": "United States",
+    "currentTitle": "Senior Technical Support Engineer",
+    "yearsExperience": "15+",
+    "summary": "15+ years of enterprise IT, L3 Application Support, Cloud Operations, and Site Reliability Engineering experience. (Template â€” import your personal details locally via Options -> Profile Vault.)"
+  },
+  "links": {
+    "linkedin": "",
+    "github": "",
+    "portfolio": "",
+    "website": ""
+  },
+  "workAuthorization": {
+    "authorizedToWorkUS": "Yes",
+    "requiresSponsorship": "No",
+    "workPreference": "Remote (US) or Hybrid / On-site (Greater Cincinnati / Northern Kentucky)",
+    "willingToRelocate": "No",
+    "earliestStartDate": "Immediately",
+    "desiredSalary": "",
+    "securityClearanceStatus": "None / Specify your clearance status"
+  },
+  "education": [
+    {
+      "institution": "Your University",
+      "degree": "Coursework Toward Bachelor's Degree (Incomplete â€” 111/121 Credits)",
+      "fieldOfStudy": "Computer Information Systems / IT",
+      "graduationStatus": "In Progress / Incomplete",
+      "completed": false,
+      "credits": "111/121",
+      "startDate": "",
+      "endDate": ""
+    }
+  ],
+  "experience": [
+    {
+      "company": "Recent Employer",
+      "title": "Technical Support Engineer",
+      "displayTitle": "Senior Technical Support Engineer",
+      "location": "Remote (US)",
+      "startDate": "2026-01",
+      "endDate": "2026-04",
+      "current": false,
+      "highlights": [
+        "Corporate furlough period: Jan 2026 â€“ Apr 2026.",
+        "Replace/expand with exact bullet points from your local MASTER_RESUME.md."
+      ]
+    },
+    {
+      "company": "Prior Employer",
+      "title": "Senior Platform Operations / L3 Support Engineer",
+      "location": "Remote / Cincinnati, OH",
+      "startDate": "",
+      "endDate": "",
+      "current": false,
+      "highlights": [
+        "Add verified metrics and accomplishments from your local MASTER_RESUME.md."
+      ]
+    }
+  ],
+  "skills": [
+    "Linux / RHEL",
+    "AWS",
+    "Kubernetes",
+    "Docker",
+    "SQL (Oracle, SQL Server, MySQL, PostgreSQL)",
+    "NoSQL / MongoDB",
+    "Splunk",
+    "Postman / REST APIs",
+    "Salesforce Service Cloud",
+    "Incident Management (P1/P2, MTTR Reduction)",
+    "Python / Bash Scripting"
+  ],
+  "eeo": {
+    "_note": "Stored STRICTLY locally in chrome.storage.local. Never transmitted unless you explicitly autofill a form field.",
+    "gender": "Decline to self-identify",
+    "hispanicOrLatino": "Decline to self-identify",
+    "race": "Decline to self-identify",
+    "veteranStatus": "I am not a protected veteran",
+    "disabilityStatus": "I do not wish to answer"
+  },
+  "customQA": [
+    {
+      "question": "Why are you looking for a new opportunity?",
+      "answer": "I was impacted by a corporate furlough at Recent Employer (Janâ€“Apr 2026) and am excited to bring 15+ years of enterprise technical support, platform operations, and incident resolution experience to a stable, high-impact engineering team."
+    },
+    {
+      "question": "Do you hold an active security clearance?",
+      "answer": "No active DoD Secret/TS clearance. I hold an your clearance status if applicable."
+    },
+    {
+      "question": "Have you completed a Bachelor's degree?",
+      "answer": "I completed your education details alongside 15+ years of hands-on enterprise IT and cloud operations experience."
+    }
+  ],
+  "guardrails": [
+    "NEVER claim a completed Bachelor's degree â€” state Your degree/credits status if asked.",
+    "NEVER claim an active DoD Secret or Top Secret clearance â€” only mention your clearance status if applicable.",
+    "NEVER fabricate skills, certifications, or employers not explicitly listed in this profile.",
+    "NEVER claim direct employment at end-clients when working via a staffing/consulting firm.",
+    "Do NOT apply to or tailor for excluded roles roles.",
+    "Be transparent about the Recent Employer corporate furlough (Jan 2026 â€“ Apr 2026) if asked about employment dates."
+  ],
+  "exclusions": [
+    "Excluded Keyword 1",
+    "Excluded Keyword 1",
+    "PLM Admin",
+    "Product Lifecycle Management",
+    "Excluded Company"
+  ]
+}

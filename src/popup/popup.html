@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ApplyForge</title>
+  <link rel="stylesheet" href="../styles/theme.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-shell">
+    <header class="popup-header flex-between">
+      <div class="brand-mark">
+        <img src="../../icons/icon48.png" alt="ApplyForge" />
+        <span>ApplyForge</span>
+      </div>
+      <div class="flex gap-2">
+        <button id="theme-toggle" class="btn btn-secondary btn-sm" title="Toggle Dark/Light Theme">Theme</button>
+        <button id="open-options" class="btn btn-secondary btn-sm" title="Profile Vault & Settings">Vault</button>
+      </div>
+    </header>
+
+    <section class="card page-card">
+      <div class="flex-between">
+        <span class="small muted">Active Page</span>
+        <span id="ats-badge" class="badge badge-slate">Detecting…</span>
+      </div>
+      <div id="page-title" class="page-title">Scanning current tab…</div>
+      <div id="page-company" class="small muted"></div>
+      <div class="actions-grid mt-3">
+        <button id="btn-autofill" class="btn btn-primary btn-block">Autofill Page</button>
+        <button id="btn-save-job" class="btn btn-secondary btn-block">Save to Tracker</button>
+      </div>
+      <div class="actions-grid mt-2">
+        <button id="btn-sidepanel" class="btn btn-secondary btn-block">Open Side Panel</button>
+        <button id="btn-toolbar" class="btn btn-secondary btn-block">Toggle Toolbar</button>
+      </div>
+    </section>
+
+    <section class="stats-row mt-2">
+      <div class="card stat-card">
+        <div class="stat-val" id="stat-jobs">0</div>
+        <div class="small muted">Tracked Jobs</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-val" id="stat-avg">—</div>
+        <div class="small muted">Avg Match</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-val emerald" id="stat-ai">Local</div>
+        <div class="small muted">AI Backend</div>
+      </div>
+    </section>
+
+    <footer class="popup-footer flex-between mt-2">
+      <span class="small muted" id="profile-status">Local-only storage</span>
+      <a href="#" id="export-csv-link" class="small">Export CSV</a>
+    </footer>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

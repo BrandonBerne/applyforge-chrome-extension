@@ -1,0 +1,345 @@
+﻿<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ApplyForge â€” Vault, Settings & Tracker</title>
+  <link rel="stylesheet" href="../styles/theme.css" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="opt-layout">
+    <aside class="opt-sidebar">
+      <div class="brand-mark opt-brand">
+        <img src="../../icons/icon48.png" alt="ApplyForge" />
+        <div>
+          <div>ApplyForge</div>
+          <div class="small muted" style="font-weight:500;">Local-First Vault</div>
+        </div>
+      </div>
+
+      <nav class="opt-nav">
+        <button class="opt-nav-btn active" data-section="profile">Profile Vault</button>
+        <button class="opt-nav-btn" data-section="guardrails">Guardrails & Exclusions</button>
+        <button class="opt-nav-btn" data-section="ai">AI Backend & Autofill</button>
+        <button class="opt-nav-btn" data-section="tracker">Job Application Tracker</button>
+      </nav>
+
+      <div class="opt-sidebar-footer">
+        <button id="opt-theme-toggle" class="btn btn-secondary btn-block btn-sm">Toggle Dark / Light</button>
+        <div class="small muted mt-2">
+          All profile data and API keys stay strictly in <code>chrome.storage.local</code>. Zero telemetry.
+        </div>
+      </div>
+    </aside>
+
+    <main class="opt-main">
+      <!-- PROFILE VAULT -->
+      <section id="sec-profile" class="opt-section active">
+        <div class="flex-between opt-head">
+          <div>
+            <h1>Profile Vault</h1>
+            <p class="small muted">Standardized <code>applyforge-profile.json</code> schema (compatible with Android companion app).</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="btn-load-template" class="btn btn-secondary">Load Sample Template</button>
+            <button id="btn-import-json" class="btn btn-secondary">Import JSON</button>
+            <input id="file-import-json" type="file" accept=".json,application/json" class="hidden" />
+            <button id="btn-export-json" class="btn btn-primary">Export JSON</button>
+          </div>
+        </div>
+
+        <div class="card callout mt-3">
+          <strong>Privacy-Safe Template Notice:</strong> No real SSN, passwords, or private credentials are hardcoded. Update your fields below or import your local <code>applyforge-profile.json</code> built from <code>MASTER_RESUME.md</code> (City, State; 15+ yrs IT/Support/Cloud Ops; your degree/credits status â€” never claim completed degree; your clearance status; Recent Employer Janâ€“Apr 2026 furlough).
+        </div>
+
+        <div class="card mt-3">
+          <h2>Personal Info</h2>
+          <div class="grid-3">
+            <div><label for="p-firstName">First Name</label><input id="p-firstName" type="text" /></div>
+            <div><label for="p-lastName">Last Name</label><input id="p-lastName" type="text" /></div>
+            <div><label for="p-preferredName">Preferred Name</label><input id="p-preferredName" type="text" /></div>
+            <div><label for="p-email">Email</label><input id="p-email" type="email" /></div>
+            <div><label for="p-phone">Phone</label><input id="p-phone" type="tel" /></div>
+            <div><label for="p-currentTitle">Current / Target Title</label><input id="p-currentTitle" type="text" /></div>
+            <div><label for="p-addressLine1">Street Address</label><input id="p-addressLine1" type="text" /></div>
+            <div><label for="p-city">City</label><input id="p-city" type="text" /></div>
+            <div><label for="p-state">State</label><input id="p-state" type="text" /></div>
+            <div><label for="p-postalCode">ZIP / Postal Code</label><input id="p-postalCode" type="text" /></div>
+            <div><label for="p-country">Country</label><input id="p-country" type="text" /></div>
+            <div><label for="p-yearsExperience">Years Experience</label><input id="p-yearsExperience" type="text" /></div>
+          </div>
+          <div class="mt-2">
+            <label for="p-summary">Professional Summary</label>
+            <textarea id="p-summary"></textarea>
+          </div>
+        </div>
+
+        <div class="grid-2 mt-3">
+          <div class="card">
+            <h2>Links</h2>
+            <div class="stack">
+              <div><label for="l-linkedin">LinkedIn URL</label><input id="l-linkedin" type="url" placeholder="https://www.linkedin.com/in/..." /></div>
+              <div><label for="l-github">GitHub URL</label><input id="l-github" type="url" placeholder="https://github.com/..." /></div>
+              <div><label for="l-portfolio">Portfolio URL</label><input id="l-portfolio" type="url" /></div>
+              <div><label for="l-website">Website URL</label><input id="l-website" type="url" /></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Work Authorization</h2>
+            <div class="stack">
+              <div class="grid-2">
+                <div>
+                  <label for="wa-auth">Authorized to work in US?</label>
+                  <select id="wa-auth"><option>Yes</option><option>No</option></select>
+                </div>
+                <div>
+                  <label for="wa-sponsor">Requires sponsorship?</label>
+                  <select id="wa-sponsor"><option>No</option><option>Yes</option></select>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <label for="wa-relocate">Willing to relocate?</label>
+                  <select id="wa-relocate"><option>No</option><option>Yes</option><option>Open to discussion</option></select>
+                </div>
+                <div><label for="wa-start">Earliest Start Date</label><input id="wa-start" type="text" /></div>
+              </div>
+              <div><label for="wa-salary">Desired Compensation</label><input id="wa-salary" type="text" placeholder="e.g., $110kâ€“$135k or market rate" /></div>
+              <div><label for="wa-clearance">Security Clearance Status</label><input id="wa-clearance" type="text" /></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt-3">
+          <h2>Skills (comma-separated)</h2>
+          <textarea id="p-skills" placeholder="Linux, AWS, Kubernetes, SQL, Splunkâ€¦"></textarea>
+        </div>
+
+        <div class="card mt-3">
+          <h2>EEO Self-Identification (Local-Only)</h2>
+          <p class="small muted">Only filled when "Autofill EEO fields" is enabled under AI Backend & Autofill.</p>
+          <div class="grid-3">
+            <div><label for="eeo-gender">Gender</label><input id="eeo-gender" type="text" /></div>
+            <div><label for="eeo-hispanic">Hispanic / Latino</label><input id="eeo-hispanic" type="text" /></div>
+            <div><label for="eeo-race">Race / Ethnicity</label><input id="eeo-race" type="text" /></div>
+            <div><label for="eeo-veteran">Veteran Status</label><input id="eeo-veteran" type="text" /></div>
+            <div><label for="eeo-disability">Disability Status</label><input id="eeo-disability" type="text" /></div>
+          </div>
+        </div>
+
+        <div class="card mt-3">
+          <h2>Structured JSON Sections (Education, Experience, Custom Q&amp;A)</h2>
+          <p class="small muted">Edit directly as JSON for full control (Android companion compatible).</p>
+          <div class="grid-2">
+            <div>
+              <label for="json-education">Education (JSON Array)</label>
+              <textarea id="json-education" class="code-area"></textarea>
+            </div>
+            <div>
+              <label for="json-customQA">Custom Q&amp;A Bank (JSON Array)</label>
+              <textarea id="json-customQA" class="code-area"></textarea>
+            </div>
+          </div>
+          <div class="mt-2">
+            <label for="json-experience">Experience History (JSON Array)</label>
+            <textarea id="json-experience" class="code-area tall"></textarea>
+          </div>
+        </div>
+
+        <div class="save-bar">
+          <button id="btn-save-profile" class="btn btn-primary">Save Profile Vault</button>
+        </div>
+      </section>
+
+      <!-- GUARDRAILS -->
+      <section id="sec-guardrails" class="opt-section">
+        <div class="opt-head">
+          <h1>Guardrails &amp; Exclusions</h1>
+          <p class="small muted">Hard factual rules injected into every AI prompt so drafts never fabricate degrees, clearances, or skills.</p>
+        </div>
+
+        <div class="card mt-3">
+          <label for="g-rules">Factual Guardrails (one rule per line)</label>
+          <textarea id="g-rules" class="code-area tall" placeholder="NEVER claim a completed Bachelor's degreeâ€¦"></textarea>
+        </div>
+
+        <div class="card mt-3">
+          <label for="g-exclusions">Hard Role / Company Exclusions (one per line â€” auto-flagged as Red Flags in Match Score)</label>
+          <textarea id="g-exclusions" class="code-area" placeholder="Excluded Keyword 1&#10;PLM Admin&#10;Excluded Company"></textarea>
+        </div>
+
+        <div class="save-bar">
+          <button id="btn-save-guardrails" class="btn btn-primary">Save Guardrails &amp; Exclusions</button>
+        </div>
+      </section>
+
+      <!-- AI BACKEND & AUTOFILL -->
+      <section id="sec-ai" class="opt-section">
+        <div class="opt-head">
+          <h1>AI Backend &amp; Autofill Settings</h1>
+          <p class="small muted">Switch cleanly between your local Tailscale LM Studio endpoint and Google Gemini API (BYO key).</p>
+        </div>
+
+        <div class="card mt-3">
+          <h2>Active AI Provider</h2>
+          <div class="provider-switch">
+            <label class="radio-card">
+              <input type="radio" name="aiProvider" value="local" />
+              <div>
+                <strong>Local LLM (OpenAI-Compatible)</strong>
+                <div class="small muted">LM Studio over Tailscale, Ollama, vLLM</div>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="aiProvider" value="gemini" />
+              <div>
+                <strong>Google Gemini API (BYO Key)</strong>
+                <div class="small muted">Direct generativelanguage.googleapis.com</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid-2 mt-3">
+          <div class="card">
+            <h2>Local LLM Configuration</h2>
+            <div class="stack">
+              <div>
+                <label for="ai-local-url">Base URL</label>
+                <input id="ai-local-url" type="url" placeholder="http://localhost:1234/v1" />
+              </div>
+              <div>
+                <label for="ai-local-model">Model Name</label>
+                <input id="ai-local-model" type="text" placeholder="gemma-4-26b-a4b-it-heretic-apex" />
+              </div>
+              <div>
+                <label for="ai-local-key">Optional API Key</label>
+                <input id="ai-local-key" type="password" placeholder="Leave blank if LM Studio has no auth" />
+              </div>
+            </div>
+            <p class="small muted mt-2">
+              Tailscale tip: enable CORS in LM Studio Server Settings (or start with <code>--cors</code>) so Chrome extensions can reach <code>localhost:1234</code>.
+            </p>
+          </div>
+
+          <div class="card">
+            <h2>Gemini API Configuration</h2>
+            <div class="stack">
+              <div>
+                <label for="ai-gemini-key">Gemini API Key (stored locally only)</label>
+                <input id="ai-gemini-key" type="password" placeholder="AIzaâ€¦" />
+              </div>
+              <div>
+                <label for="ai-gemini-model">Model</label>
+                <select id="ai-gemini-model">
+                  <option value="gemini-2.5-flash">gemini-2.5-flash (Fast &amp; Cost-Effective)</option>
+                  <option value="gemini-2.5-pro">gemini-2.5-pro (Deep Reasoning)</option>
+                </select>
+              </div>
+              <div>
+                <label for="ai-temp">Temperature</label>
+                <input id="ai-temp" type="number" min="0" max="1" step="0.05" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt-3">
+          <div class="flex-between">
+            <div>
+              <strong>Connection Check</strong>
+              <div id="test-result" class="small muted mt-2">Click Test Connection to verify the active AI backend.</div>
+            </div>
+            <button id="btn-test-ai" class="btn btn-secondary">Test Connection</button>
+          </div>
+        </div>
+
+        <div class="card mt-3">
+          <h2>Autofill Preferences</h2>
+          <div class="stack">
+            <label class="checkbox-row">
+              <input id="af-show-toolbar" type="checkbox" />
+              <span>Show draggable floating mini-toolbar on job application pages</span>
+            </label>
+            <label class="checkbox-row">
+              <input id="af-fill-eeo" type="checkbox" />
+              <span>Include local EEO self-identification fields during autofill</span>
+            </label>
+            <label class="checkbox-row">
+              <input id="af-highlight" type="checkbox" />
+              <span>Briefly highlight autofilled fields with an emerald outline</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="save-bar">
+          <button id="btn-save-settings" class="btn btn-primary">Save Settings</button>
+        </div>
+      </section>
+
+      <!-- JOB TRACKER -->
+      <section id="sec-tracker" class="opt-section">
+        <div class="flex-between opt-head">
+          <div>
+            <h1>Job Application Tracker</h1>
+            <p class="small muted">Stored locally in Chrome. Export CSV formatted for spreadsheets or KY Unemployment Work Search Logs.</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="btn-add-job" class="btn btn-secondary">+ Add Entry</button>
+            <button id="btn-export-csv" class="btn btn-primary">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="card mt-3">
+          <div class="flex-between gap-2 mb-2">
+            <input id="tracker-search" type="text" placeholder="Search company, title, status, or notesâ€¦" style="max-width:340px;" />
+            <span id="tracker-count" class="small muted">0 applications</span>
+          </div>
+          <div class="table-wrap">
+            <table class="tracker-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Company</th>
+                  <th>Title</th>
+                  <th>Status</th>
+                  <th>Match</th>
+                  <th>Notes</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tracker-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add Job Modal -->
+  <div id="job-modal" class="modal hidden">
+    <div class="modal-card card">
+      <h2>Add Job Entry</h2>
+      <div class="grid-2 mt-2">
+        <div><label for="m-company">Company</label><input id="m-company" type="text" /></div>
+        <div><label for="m-title">Job Title</label><input id="m-title" type="text" /></div>
+        <div><label for="m-date">Date</label><input id="m-date" type="date" /></div>
+        <div><label for="m-status">Status</label><select id="m-status"></select></div>
+        <div><label for="m-score">Match Score (0â€“100)</label><input id="m-score" type="number" min="0" max="100" /></div>
+        <div><label for="m-ats">ATS / Source</label><input id="m-ats" type="text" placeholder="Workday / Greenhouse / Direct" /></div>
+      </div>
+      <div class="mt-2"><label for="m-url">Job URL</label><input id="m-url" type="url" /></div>
+      <div class="mt-2"><label for="m-notes">Notes</label><textarea id="m-notes"></textarea></div>
+      <div class="flex-between mt-3">
+        <button id="m-cancel" class="btn btn-secondary">Cancel</button>
+        <button id="m-save" class="btn btn-primary">Save Entry</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

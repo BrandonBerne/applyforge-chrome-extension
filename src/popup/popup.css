@@ -1,0 +1,60 @@
+body {
+  width: 340px;
+  min-height: 360px;
+}
+
+.popup-shell {
+  padding: 12px;
+}
+
+.popup-header {
+  margin-bottom: 10px;
+}
+
+.page-card {
+  padding: 12px;
+}
+
+.page-title {
+  margin-top: 6px;
+  font-weight: 700;
+  font-size: 13.5px;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.stat-card {
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.stat-val {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.stat-val.emerald {
+  color: var(--emerald-text);
+  font-size: 13.5px;
+  line-height: 23px;
+}
+
+.popup-footer {
+  padding: 2px 2px 0;
+}
